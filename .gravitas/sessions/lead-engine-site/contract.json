@@ -1,0 +1,29 @@
+{
+  "task_id": "lead-engine-site",
+  "mode": "implement",
+  "objective": "Build a conversion-focused, technically SEO/GEO-ready portfolio and lead-generation website for a fullstack developer, SEO marketer, and AI automation builder targeting local businesses, digital agencies, and e-commerce brands via WhatsApp and email.",
+  "acceptance_criteria": [
+    "AC-1: Centralized config in src/config/site.ts stores editable brand, city/service area, WhatsApp, email, and social settings with validated WhatsApp and mailto helpers in src/lib/contact.ts",
+    "AC-2: All core routes (/, /services, /services/[slug], /solutions, /solutions/[slug], /work, /work/[slug], /tools/growth-audit, /insights, /insights/[slug], /contact) render cleanly with Next.js Metadata, canonical URLs, JSON-LD schema, sitemap.xml, robots.txt, and opengraph-image",
+    "AC-3: Interactive Growth & Automation Audit tool (/tools/growth-audit) and lead intake form (/contact + /api/lead) validate inputs and generate pre-filled WhatsApp and email outreach plus optional webhook/Resend dispatch",
+    "AC-4: Past projects use clearly tagged blueprint templates without fabricated client names, testimonials, or unverified numeric claims",
+    "AC-5: Unit tests, TypeScript check (tsc --noEmit), ESLint, production build (next build), and live HTTP route smoke checks pass after the final mutation"
+  ],
+  "non_goals": [
+    "Do not invent fake client testimonials, fake Google reviews, or unverifiable percentage claims",
+    "Do not target broad head terms like generic 'website' or 'SEO' as primary H1 keywords",
+    "Do not require a database or paid third-party service to run locally"
+  ],
+  "risk": "medium",
+  "budget": "balanced",
+  "allowed_write_scope": [
+    "src/",
+    "public/",
+    "next.config.ts",
+    "package.json",
+    "tsconfig.json",
+    "SETUP-GUIDE.md",
+    ".gravitas/"
+  ],
+  "verification": "suite"
+}
