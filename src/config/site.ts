@@ -60,17 +60,37 @@ export const siteConfig: SiteConfig = {
     // "https://www.linkedin.com/in/your-handle",
   ],
   nav: [
-    { label: "Services", href: "/services" },
-    { label: "Solutions", href: "/solutions" },
-    { label: "Work", href: "/work" },
-    { label: "Audit Tool", href: "/tools/growth-audit" },
-    { label: "Insights", href: "/insights" },
-    { label: "Contact", href: "/contact" },
+    { label: "Services", href: "/services/" },
+    { label: "Solutions", href: "/solutions/" },
+    { label: "Work", href: "/work/" },
+    { label: "Audit Tool", href: "/tools/growth-audit/" },
+    { label: "Insights", href: "/insights/" },
+    { label: "Contact", href: "/contact/" },
   ],
 };
 
+export function withTrailingSlash(path: string): string {
+  const withLeading = path.startsWith("/") ? path : `/${path}`;
+  const hashIdx = withLeading.indexOf("#");
+  const hash = hashIdx >= 0 ? withLeading.slice(hashIdx) : "";
+  const withoutHash = hashIdx >= 0 ? withLeading.slice(0, hashIdx) : withLeading;
+
+  const queryIdx = withoutHash.indexOf("?");
+  const query = queryIdx >= 0 ? withoutHash.slice(queryIdx) : "";
+  const pathname = queryIdx >= 0 ? withoutHash.slice(0, queryIdx) : withoutHash;
+
+  const cleanPathname = pathname.replace(/\/+$/, "") || "/";
+  const trailed = cleanPathname === "/" ? "/" : `${cleanPathname}/`;
+  return `${trailed}${query}${hash}`;
+}
+
+export function isRouteActive(pathname: string, href: string): boolean {
+  const current = withTrailingSlash(pathname || "/");
+  const target = withTrailingSlash(href);
+  if (target === "/") return current === "/";
+  return current === target || current.startsWith(target);
+}
+
 export function absoluteUrl(path: string): string {
-  const cleanPath = path.startsWith("/") ? path : `/${path}`;
-  if (cleanPath === "/") return siteConfig.siteUrl;
-  return `${siteConfig.siteUrl}${cleanPath}`;
+  return `${siteConfig.siteUrl}${withTrailingSlash(path)}`;
 }

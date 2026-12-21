@@ -25,7 +25,7 @@ const STAGES: StageSpec[] = [
     index: "01",
     label: "Build",
     motif: "codeWindow",
-    route: "/services/fullstack-apps",
+    route: "/services/fullstack-apps/",
     headline: "Conversion-ready Next.js site or web app",
     targetAudience: "Local storefronts, agency client sites, e-commerce catalogs",
     outputs: [
@@ -40,7 +40,7 @@ const STAGES: StageSpec[] = [
     index: "02",
     label: "Rank",
     motif: "searchLens",
-    route: "/services/local-technical-seo",
+    route: "/services/local-technical-seo/",
     headline: "Local, technical & e-commerce search structure",
     targetAudience: "High-intent city searches, agency retainers, product collections",
     outputs: [
@@ -55,7 +55,7 @@ const STAGES: StageSpec[] = [
     index: "03",
     label: "Automate",
     motif: "workflowNodes",
-    route: "/services/ai-automation",
+    route: "/services/ai-automation/",
     headline: "Instant WhatsApp & email lead qualification",
     targetAudience: "Teams losing leads to slow callbacks or manual spreadsheet tracking",
     outputs: [

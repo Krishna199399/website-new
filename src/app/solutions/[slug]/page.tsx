@@ -24,7 +24,7 @@ export async function generateMetadata({
     title: `${solution.audienceTitle} — ${solution.headline}`,
     description: solution.metaDescription,
     alternates: {
-      canonical: `/solutions/${solution.slug}`,
+      canonical: `/solutions/${solution.slug}/`,
     },
   };
 }
@@ -40,8 +40,8 @@ export default async function SolutionDetailPage({
 
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Solutions", path: "/solutions" },
-    { name: solution.audienceTitle, path: `/solutions/${solution.slug}` },
+    { name: "Solutions", path: "/solutions/" },
+    { name: solution.audienceTitle, path: `/solutions/${solution.slug}/` },
   ]);
 
   return (
@@ -50,7 +50,7 @@ export default async function SolutionDetailPage({
       <article className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Link
-            href="/solutions"
+            href="/solutions/"
             className="inline-flex items-center gap-2 text-[14px] text-[var(--ink-secondary)] studio-transition hover:text-[var(--ink-primary)]"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
@@ -118,7 +118,7 @@ export default async function SolutionDetailPage({
               </p>
             </div>
             <Link
-              href="/tools/growth-audit"
+              href="/tools/growth-audit/"
               className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
             >
               <span>Score your current setup</span>

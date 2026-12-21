@@ -14,38 +14,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: LAST_UPDATED, changeFrequency: "weekly", priority: 1 },
-    { url: absoluteUrl("/services"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.9 },
-    { url: absoluteUrl("/solutions"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.9 },
-    { url: absoluteUrl("/work"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/tools/growth-audit"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.85 },
-    { url: absoluteUrl("/insights"), lastModified: LAST_UPDATED, changeFrequency: "weekly", priority: 0.8 },
-    { url: absoluteUrl("/faq"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/contact"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/services/"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/solutions/"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/work/"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/tools/growth-audit/"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.85 },
+    { url: absoluteUrl("/insights/"), lastModified: LAST_UPDATED, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/faq/"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/contact/"), lastModified: LAST_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = services.map((item) => ({
-    url: absoluteUrl(`/services/${item.slug}`),
+    url: absoluteUrl(`/services/${item.slug}/`),
     lastModified: LAST_UPDATED,
     changeFrequency: "monthly",
     priority: 0.85,
   }));
 
   const solutionRoutes: MetadataRoute.Sitemap = solutions.map((item) => ({
-    url: absoluteUrl(`/solutions/${item.slug}`),
+    url: absoluteUrl(`/solutions/${item.slug}/`),
     lastModified: LAST_UPDATED,
     changeFrequency: "monthly",
     priority: 0.85,
   }));
 
   const workRoutes: MetadataRoute.Sitemap = caseStudies.map((item) => ({
-    url: absoluteUrl(`/work/${item.slug}`),
+    url: absoluteUrl(`/work/${item.slug}/`),
     lastModified: new Date(item.publishedAt),
     changeFrequency: "monthly",
     priority: 0.75,
   }));
 
   const insightRoutes: MetadataRoute.Sitemap = insights.map((item) => ({
-    url: absoluteUrl(`/insights/${item.slug}`),
+    url: absoluteUrl(`/insights/${item.slug}/`),
     lastModified: new Date(item.publishedAt),
     changeFrequency: "monthly",
     priority: 0.75,

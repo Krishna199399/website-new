@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/config/site";
+import { absoluteUrl, siteConfig } from "@/config/site";
 import { buildSiteGraphJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -39,11 +39,11 @@ export const metadata: Metadata = {
   },
   description: siteConfig.brandTagline,
   alternates: {
-    canonical: "/",
+    canonical: absoluteUrl("/"),
   },
   openGraph: {
     type: "website",
-    url: siteConfig.siteUrl,
+    url: absoluteUrl("/"),
     siteName: siteConfig.brandName,
     title: `${siteConfig.brandName} — Web Apps, Local & E-Commerce SEO, AI Automation`,
     description: siteConfig.brandTagline,

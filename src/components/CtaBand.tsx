@@ -61,7 +61,7 @@ export function CtaBand({
               <span>Send email</span>
             </a>
             <Link
-              href="/tools/growth-audit"
+              href="/tools/growth-audit/"
               className="group inline-flex h-11 items-center justify-center gap-1.5 px-3 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
             >
               <span>Run free audit</span>

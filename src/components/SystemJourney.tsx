@@ -31,7 +31,7 @@ const STAGES: JourneyStage[] = [
     title: "Map winnable buyer searches before writing code",
     text: "Instead of chasing impossible global keywords, I map exact city, agency, or product queries your prospects search right before calling or messaging.",
     outcome: "Clear URL & keyword blueprint built around buyer intent",
-    href: "/tools/growth-audit",
+    href: "/tools/growth-audit/",
     cta: "Run the 60-sec audit",
     motifs: [
       { name: "searchLens", x: "14%", y: "18%", size: 128, fill: "rgba(185,56,21,0.08)" },
@@ -44,7 +44,7 @@ const STAGES: JourneyStage[] = [
     title: "Ship a fast Next.js interface with frictionless intake",
     text: "Pages load cleanly on mobile data with clear service positioning, interactive calculators or demos, and direct WhatsApp and email conversion paths.",
     outcome: "Sub-second navigation & accessible mobile conversion flows",
-    href: "/services/fullstack-apps",
+    href: "/services/fullstack-apps/",
     cta: "See fullstack scope",
     motifs: [
       { name: "codeWindow", x: "12%", y: "22%", size: 136, fill: "rgba(185,56,21,0.08)" },
@@ -57,7 +57,7 @@ const STAGES: JourneyStage[] = [
     title: "Structure every service and product for Google & AI answers",
     text: "Dedicated landing pages, dynamic sitemaps, consistent local NAP signals, and server-rendered JSON-LD help Google and answer engines cite your business accurately.",
     outcome: "Valid structured data & crawl-clean page hierarchy",
-    href: "/services/local-technical-seo",
+    href: "/services/local-technical-seo/",
     cta: "Explore SEO architecture",
     motifs: [
       { name: "schemaGraph", x: "16%", y: "18%", size: 130, fill: "rgba(185,56,21,0.08)" },
@@ -70,7 +70,7 @@ const STAGES: JourneyStage[] = [
     title: "Qualify inquiries and recover dropped leads automatically",
     text: "Connect form submissions, cart events, and inquiries to guarded WhatsApp and email workflows so prospects receive helpful answers in seconds.",
     outcome: "Faster response times without manual spreadsheet chasing",
-    href: "/services/ai-automation",
+    href: "/services/ai-automation/",
     cta: "View automation systems",
     motifs: [
       { name: "workflowNodes", x: "12%", y: "20%", size: 130, fill: "rgba(185,56,21,0.08)" },

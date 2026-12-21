@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   title: `FAQ — Belagavi Websites, Local SEO & WhatsApp Automation`,
   description: `Clear answers on website engineering, local SEO timelines in ${siteConfig.city}, e-commerce Razorpay + WhatsApp automation, and NDA-safe agency partnerships.`,
   alternates: {
-    canonical: "/faq",
+    canonical: "/faq/",
   },
 };
 
 export default function FaqPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "FAQ", path: "/faq" },
+    { name: "FAQ", path: "/faq/" },
   ]);
 
   return (

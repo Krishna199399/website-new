@@ -53,7 +53,7 @@ export function GrowthAuditTool() {
     `Growth Audit (${result.overallScore}/100) — ${input.segment}`,
     result.whatsappBrief
   );
-  const contactHref = `/contact?segment=${input.segment}&brief=${encodeURIComponent(
+  const contactHref = `/contact/?segment=${input.segment}&brief=${encodeURIComponent(
     result.whatsappBrief
   )}`;
 

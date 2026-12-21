@@ -29,7 +29,7 @@ export const faqs: FaqItem[] = [
       "How long does local SEO take for a business website in Belagavi, Karnataka?",
     answer:
       "Dedicated Belagavi service pages and Google Business Profile alignment often begin receiving search impressions within a few weeks of indexing. Competing consistently for top local positions typically takes 3 to 6 months depending on competitor authority, review cadence, and backlinks—which is why your site also converts WhatsApp and referral traffic from day one.",
-    relatedPath: "/solutions/local-businesses",
+    relatedPath: "/solutions/local-businesses/",
     relatedLabel: "Local business blueprint",
   },
   {
@@ -41,7 +41,7 @@ export const faqs: FaqItem[] = [
       "Why not target broad keywords like 'website', 'SEO', or 'AI automation' alone?",
     answer:
       "Single-word head terms are dominated by global SaaS platforms and large directories with years of backlinks. Targeting specific buyer-intent phrases—such as service plus city queries, industry use cases, and comparison guides—helps your business rank faster and attracts visitors who actually want to hire.",
-    relatedPath: "/insights/why-broad-seo-keywords-fail-for-local-service-websites",
+    relatedPath: "/insights/why-broad-seo-keywords-fail-for-local-service-websites/",
     relatedLabel: "Read keyword strategy guide",
   },
   {
@@ -52,7 +52,7 @@ export const faqs: FaqItem[] = [
       "How do you help a business website appear in Google AI Overviews and ChatGPT search?",
     answer:
       "AI answer engines pull primarily from well-indexed pages that demonstrate clear entity identity and direct answers. Each build uses clean heading hierarchies, self-contained answer blocks, consistent Name/Phone/Location details across HTML and Schema.org JSON-LD, and crawlable service pages rather than buried text.",
-    relatedPath: "/services/local-technical-seo",
+    relatedPath: "/services/local-technical-seo/",
     relatedLabel: "Technical SEO & GEO scope",
   },
   {
@@ -64,7 +64,7 @@ export const faqs: FaqItem[] = [
       "Why build with Next.js and TypeScript instead of a generic WordPress or no-code template?",
     answer:
       "Server-rendered Next.js pages ship clean semantic HTML, predictable Core Web Vitals, dynamic sitemaps, and native JSON-LD structured data without heavy plugin bloat. It also lets me build custom interactive tools—like readiness calculators, portals, or booking workflows—directly on your own domain.",
-    relatedPath: "/services/fullstack-apps",
+    relatedPath: "/services/fullstack-apps/",
     relatedLabel: "Fullstack web engineering",
   },
   {
@@ -76,7 +76,7 @@ export const faqs: FaqItem[] = [
       "Can you build an online store with Razorpay payments and automated WhatsApp follow-ups?",
     answer:
       "Yes. Previous production builds combine Next.js storefronts, Supabase backends, Razorpay payment verification, Indian pincode delivery validation, and non-blocking Meta WhatsApp Cloud notifications for order confirmations and rate-limited abandoned-cart recovery.",
-    relatedPath: "/work/indian-ecommerce-digital-publishing-whatsapp-automation",
+    relatedPath: "/work/indian-ecommerce-digital-publishing-whatsapp-automation/",
     relatedLabel: "Inspect e-commerce architecture",
   },
   {
@@ -86,7 +86,7 @@ export const faqs: FaqItem[] = [
     question: "Will I own my domain, Git repository, and Google Search Console account?",
     answer:
       "Yes, 100%. Your domain, hosting, Git repository, Search Console, and analytics stay registered under your own accounts. There is zero platform lock-in or recurring proprietary license fee to keep your website online.",
-    relatedPath: "/services/fullstack-apps",
+    relatedPath: "/services/fullstack-apps/",
     relatedLabel: "View delivery model",
   },
   {
@@ -98,7 +98,7 @@ export const faqs: FaqItem[] = [
       "How does WhatsApp and email lead automation work without making false promises to customers?",
     answer:
       "Customer-facing flows keep deterministic rules separate from AI generation. Forms and WhatsApp triggers validate inputs, format the prospect's requirement immediately, route summaries to your WhatsApp or inbox, and keep any automated reply strictly bounded to your approved service facts.",
-    relatedPath: "/services/ai-automation",
+    relatedPath: "/services/ai-automation/",
     relatedLabel: "Explore AI automation scope",
   },
   {
@@ -109,7 +109,7 @@ export const faqs: FaqItem[] = [
       "Can you automate lead capture or speed up an existing business website without rebuilding everything?",
     answer:
       "Yes. When your existing storefront or marketing site already converts, I can wire standalone webhook intake, WhatsApp/email automation pipelines, or fix technical SEO bottlenecks, schema markup, and slow scripts without forcing an unnecessary redesign.",
-    relatedPath: "/tools/growth-audit",
+    relatedPath: "/tools/growth-audit/",
     relatedLabel: "Score your current site",
   },
   {
@@ -121,7 +121,7 @@ export const faqs: FaqItem[] = [
       "How do digital agencies work with you while keeping client projects confidential?",
     answer:
       "Agencies can engage per sprint or monthly retainer under strict NDA. Client brands, repository names, and live URLs stay completely confidential—even on this portfolio, agency-built production work is presented strictly as anonymized architecture case studies.",
-    relatedPath: "/solutions/digital-agencies",
+    relatedPath: "/solutions/digital-agencies/",
     relatedLabel: "Agency partner track",
   },
   {
@@ -131,7 +131,7 @@ export const faqs: FaqItem[] = [
     question: "What do you need from me to share an accurate timeline and project quote?",
     answer:
       "Share your business type, current website URL (if you have one), and main goal—such as more Belagavi local calls, custom e-commerce features, or automated WhatsApp follow-up—via WhatsApp or the 60-second Growth Audit. You will get a clear scope breakdown within 4 business hours.",
-    relatedPath: "/contact",
+    relatedPath: "/contact/",
     relatedLabel: "Send project brief",
   },
 ];

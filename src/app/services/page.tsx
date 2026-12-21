@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   description:
     "Explore fullstack web development, local/technical/e-commerce SEO, and WhatsApp/email AI automation services built as one cohesive lead engine.",
   alternates: {
-    canonical: "/services",
+    canonical: "/services/",
   },
 };
 
 export default function ServicesIndexPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Services", path: "/services" },
+    { name: "Services", path: "/services/" },
   ]);
 
   return (
@@ -84,7 +84,7 @@ export default function ServicesIndexPage() {
                   </div>
 
                   <Link
-                    href={`/services/${service.slug}`}
+                    href={`/services/${service.slug}/`}
                     className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
                   >
                     <span>View full scope & FAQ</span>

@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   description:
     "Score your website foundation, local or e-commerce search visibility, and WhatsApp lead follow-up speed in 60 seconds and get an ordered action plan.",
   alternates: {
-    canonical: "/tools/growth-audit",
+    canonical: "/tools/growth-audit/",
   },
 };
 
 export default function GrowthAuditPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Growth Audit Tool", path: "/tools/growth-audit" },
+    { name: "Growth Audit Tool", path: "/tools/growth-audit/" },
   ]);
   const toolJsonLd = buildToolJsonLd();
 

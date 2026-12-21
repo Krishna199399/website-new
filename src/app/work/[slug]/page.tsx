@@ -24,7 +24,7 @@ export async function generateMetadata({
     title: study.title,
     description: study.summary,
     alternates: {
-      canonical: `/work/${study.slug}`,
+      canonical: `/work/${study.slug}/`,
     },
   };
 }
@@ -40,8 +40,8 @@ export default async function CaseStudyDetailPage({
 
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Work", path: "/work" },
-    { name: study.title, path: `/work/${study.slug}` },
+    { name: "Work", path: "/work/" },
+    { name: study.title, path: `/work/${study.slug}/` },
   ]);
   const articleJsonLd = buildCaseStudyJsonLd(study);
 
@@ -53,7 +53,7 @@ export default async function CaseStudyDetailPage({
       <article className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Link
-            href="/work"
+            href="/work/"
             className="inline-flex items-center gap-2 text-[14px] text-[var(--ink-secondary)] studio-transition hover:text-[var(--ink-primary)]"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />

@@ -15,14 +15,14 @@ export const metadata: Metadata = {
   title: `Contact ${siteConfig.ownerName} in ${siteConfig.city} — WhatsApp & Email`,
   description: `Start a conversation with ${siteConfig.ownerName} in ${siteConfig.city}, ${siteConfig.region} via WhatsApp (${siteConfig.phoneDisplay}) or email for websites, local/e-commerce SEO, or AI automation.`,
   alternates: {
-    canonical: "/contact",
+    canonical: "/contact/",
   },
 };
 
 export default function ContactPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Contact", path: "/contact" },
+    { name: "Contact", path: "/contact/" },
   ]);
   const contactJsonLd = buildContactPageJsonLd();
   const phoneDigits = sanitizePhoneDigits(siteConfig.whatsappNumber);

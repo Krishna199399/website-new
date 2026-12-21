@@ -12,7 +12,7 @@ import {
   Store,
   Workflow,
 } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { absoluteUrl, siteConfig } from "@/config/site";
 import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/contact";
 import { services } from "@/data/services";
 import { solutions } from "@/data/solutions";
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   title: `${siteConfig.brandName} — Freelance Web Dev, Belagavi SEO & AI Automation`,
   description: `Freelance fullstack websites, local SEO in ${siteConfig.city}, ${siteConfig.region}, e-commerce growth, and WhatsApp/email AI automation by ${siteConfig.ownerName}.`,
   alternates: {
-    canonical: "/",
+    canonical: absoluteUrl("/"),
   },
 };
 
@@ -113,7 +113,7 @@ export default function HomePage() {
               </Magnetic>
 
               <Link
-                href="/tools/growth-audit"
+                href="/tools/growth-audit/"
                 className="studio-btn inline-flex h-12 items-center justify-center gap-2 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 text-[15px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-raised)]"
               >
                 <Calculator className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.5} />
@@ -154,7 +154,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              href="/services"
+              href="/services/"
               className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-secondary)] studio-transition hover:text-[var(--ink-primary)]"
             >
               <span>All service specs</span>
@@ -197,7 +197,7 @@ export default function HomePage() {
                   </div>
 
                   <Link
-                    href={`/services/${service.slug}`}
+                    href={`/services/${service.slug}/`}
                     className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
                   >
                     <span>Explore {service.shortTitle.toLowerCase()}</span>
@@ -276,7 +276,7 @@ export default function HomePage() {
                   </div>
 
                   <Link
-                    href={`/solutions/${solution.slug}`}
+                    href={`/solutions/${solution.slug}/`}
                     className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
                   >
                     <span>{solution.ctaLabel}</span>
@@ -304,7 +304,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              href="/work"
+              href="/work/"
               className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-secondary)] studio-transition hover:text-[var(--ink-primary)]"
             >
               <span>View all 4 case studies</span>
@@ -354,7 +354,7 @@ export default function HomePage() {
                   </div>
 
                   <Link
-                    href={`/work/${study.slug}`}
+                    href={`/work/${study.slug}/`}
                     className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
                   >
                     <span>Read architecture breakdown</span>
@@ -385,7 +385,7 @@ export default function HomePage() {
                 filler blog fluff.
               </p>
               <Link
-                href="/insights"
+                href="/insights/"
                 className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
               >
                 <span>Read all guides</span>
@@ -403,7 +403,7 @@ export default function HomePage() {
                     </div>
                     <h3 className="mt-2 text-[18px] font-medium leading-[1.3] text-[var(--ink-primary)]">
                       <Link
-                        href={`/insights/${article.slug}`}
+                        href={`/insights/${article.slug}/`}
                         className="studio-transition hover:text-[var(--accent)]"
                       >
                         {article.title}
@@ -432,7 +432,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              href="/faq"
+              href="/faq/"
               className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--ink-secondary)] studio-transition hover:text-[var(--ink-primary)]"
             >
               <span>View all 10 FAQs</span>

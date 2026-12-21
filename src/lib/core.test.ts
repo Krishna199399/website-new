@@ -9,9 +9,16 @@ import {
 import { evaluateGrowthAudit } from "./audit";
 import {
   buildBreadcrumbJsonLd,
+  buildContactPageJsonLd,
   buildSiteGraphJsonLd,
   buildToolJsonLd,
 } from "./schema";
+import {
+  absoluteUrl,
+  isRouteActive,
+  siteConfig,
+  withTrailingSlash,
+} from "../config/site";
 import { caseStudies } from "../data/case-studies";
 import { faqs, featuredFaqs } from "../data/faq";
 
@@ -129,14 +136,46 @@ describe("schema JSON-LD builders", () => {
 
     const breadcrumb = buildBreadcrumbJsonLd([
       { name: "Home", path: "/" },
-      { name: "Services", path: "/services" },
+      { name: "Services", path: "/services/" },
     ]);
     expect(breadcrumb["@type"]).toBe("BreadcrumbList");
     expect(breadcrumb.itemListElement).toHaveLength(2);
+    expect(breadcrumb.itemListElement[0].item).toBe("https://krishnafreelance.tech/");
+    expect(breadcrumb.itemListElement[1].item).toBe("https://krishnafreelance.tech/services/");
 
     const tool = buildToolJsonLd();
     expect(tool["@type"]).toBe("SoftwareApplication");
     expect(tool.offers.price).toBe("0");
+    expect(tool.url).toBe("https://krishnafreelance.tech/tools/growth-audit/");
+
+    const contact = buildContactPageJsonLd();
+    expect(contact.url).toBe("https://krishnafreelance.tech/contact/");
+  });
+});
+
+describe("trailing-slash URL normalization", () => {
+  it("normalizes internal routes, absolute URLs, and active navigation matches", () => {
+    expect(withTrailingSlash("/")).toBe("/");
+    expect(withTrailingSlash("/services")).toBe("/services/");
+    expect(withTrailingSlash("/services/")).toBe("/services/");
+    expect(withTrailingSlash("/contact?segment=local#form")).toBe(
+      "/contact/?segment=local#form"
+    );
+
+    expect(absoluteUrl("/")).toBe("https://krishnafreelance.tech/");
+    expect(absoluteUrl("/services/fullstack-apps")).toBe(
+      "https://krishnafreelance.tech/services/fullstack-apps/"
+    );
+
+    for (const item of siteConfig.nav) {
+      expect(item.href.endsWith("/")).toBe(true);
+    }
+
+    expect(isRouteActive("/", "/")).toBe(true);
+    expect(isRouteActive("/", "/services/")).toBe(false);
+    expect(isRouteActive("/services/", "/services/")).toBe(true);
+    expect(isRouteActive("/services/fullstack-apps/", "/services/")).toBe(true);
+    expect(isRouteActive("/services/fullstack-apps", "/services/")).toBe(true);
   });
 });
 
@@ -172,6 +211,7 @@ describe("SEO & GEO FAQ dataset", () => {
       expect(item.question.endsWith("?")).toBe(true);
       expect(item.answer.split(/\s+/).length).toBeGreaterThanOrEqual(25);
       expect(item.relatedPath.startsWith("/")).toBe(true);
+      expect(item.relatedPath.endsWith("/")).toBe(true);
     }
   });
 });

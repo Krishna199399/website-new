@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, MessageSquare, X } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { isRouteActive, siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/contact";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 
@@ -41,9 +41,7 @@ export function SiteHeader() {
           className="hidden items-center gap-0.5 lg:flex"
         >
           {siteConfig.nav.map((item) => {
-            const active =
-              pathname === item.href ||
-              (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+            const active = isRouteActive(pathname, item.href);
             return (
               <Link
                 key={item.href}
@@ -92,9 +90,7 @@ export function SiteHeader() {
         <div className="studio-tab-panel border-t border-[var(--border-hairline)] bg-[var(--bg-card)] px-4 py-4 sm:px-6 lg:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {siteConfig.nav.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+              const active = isRouteActive(pathname, item.href);
               return (
                 <Link
                   key={item.href}

@@ -22,7 +22,7 @@ export default function NotFound() {
             <span>Back to homepage</span>
           </Link>
           <Link
-            href="/tools/growth-audit"
+            href="/tools/growth-audit/"
             className="inline-flex h-11 items-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 text-[14px] font-medium text-[var(--ink-primary)] studio-transition hover:bg-[var(--bg-raised)]"
           >
             Run growth audit

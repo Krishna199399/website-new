@@ -92,7 +92,7 @@ export function SiteFooter() {
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
-                    href={`/services/${service.slug}`}
+                    href={`/services/${service.slug}/`}
                     className="studio-transition hover:text-[var(--ink-primary)]"
                   >
                     {service.shortTitle}
@@ -110,7 +110,7 @@ export function SiteFooter() {
               {solutions.map((solution) => (
                 <li key={solution.slug}>
                   <Link
-                    href={`/solutions/${solution.slug}`}
+                    href={`/solutions/${solution.slug}/`}
                     className="studio-transition hover:text-[var(--ink-primary)]"
                   >
                     {solution.audienceTitle}
@@ -126,13 +126,13 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2.5 text-[14px] text-[var(--ink-secondary)]">
               <li>
-                <Link href="/work" className="studio-transition hover:text-[var(--ink-primary)]">
+                <Link href="/work/" className="studio-transition hover:text-[var(--ink-primary)]">
                   Case studies
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/tools/growth-audit"
+                  href="/tools/growth-audit/"
                   className="studio-transition hover:text-[var(--ink-primary)]"
                 >
                   Growth audit tool
@@ -140,7 +140,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/insights"
+                  href="/insights/"
                   className="studio-transition hover:text-[var(--ink-primary)]"
                 >
                   SEO & AI guides
@@ -148,7 +148,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/faq"
+                  href="/faq/"
                   className="studio-transition hover:text-[var(--ink-primary)]"
                 >
                   FAQ
@@ -156,7 +156,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href="/contact/"
                   className="studio-transition hover:text-[var(--ink-primary)]"
                 >
                   Start a project

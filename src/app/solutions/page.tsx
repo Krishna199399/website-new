@@ -12,14 +12,14 @@ export const metadata: Metadata = {
   description:
     "Tailored web engineering, local/e-commerce SEO, and WhatsApp lead automation playbooks built for city businesses, agencies, and online stores.",
   alternates: {
-    canonical: "/solutions",
+    canonical: "/solutions/",
   },
 };
 
 export default function SolutionsIndexPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Solutions", path: "/solutions" },
+    { name: "Solutions", path: "/solutions/" },
   ]);
 
   return (
@@ -63,7 +63,7 @@ export default function SolutionsIndexPage() {
                 </div>
 
                 <Link
-                  href={`/solutions/${solution.slug}`}
+                  href={`/solutions/${solution.slug}/`}
                   className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
                 >
                   <span>{solution.ctaLabel}</span>

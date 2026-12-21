@@ -12,14 +12,14 @@ export const metadata: Metadata = {
   description:
     "Practical guides on ranking local and e-commerce websites, avoiding broad-keyword traps, and building reliable WhatsApp lead automation.",
   alternates: {
-    canonical: "/insights",
+    canonical: "/insights/",
   },
 };
 
 export default function InsightsIndexPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Insights", path: "/insights" },
+    { name: "Insights", path: "/insights/" },
   ]);
 
   return (
@@ -50,7 +50,7 @@ export default function InsightsIndexPage() {
                   </div>
                   <h2 className="mt-3 text-[22px] font-medium leading-[1.25] text-[var(--ink-primary)]">
                     <Link
-                      href={`/insights/${article.slug}`}
+                      href={`/insights/${article.slug}/`}
                       className="studio-transition hover:text-[var(--accent)]"
                     >
                       {article.title}
@@ -60,7 +60,7 @@ export default function InsightsIndexPage() {
                     {article.summary}
                   </p>
                   <Link
-                    href={`/insights/${article.slug}`}
+                    href={`/insights/${article.slug}/`}
                     className="group mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
                   >
                     <span>Read guide</span>

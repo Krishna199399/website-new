@@ -24,7 +24,7 @@ export async function generateMetadata({
     title: article.title,
     description: article.metaDescription,
     alternates: {
-      canonical: `/insights/${article.slug}`,
+      canonical: `/insights/${article.slug}/`,
     },
   };
 }
@@ -40,8 +40,8 @@ export default async function InsightDetailPage({
 
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Insights", path: "/insights" },
-    { name: article.title, path: `/insights/${article.slug}` },
+    { name: "Insights", path: "/insights/" },
+    { name: article.title, path: `/insights/${article.slug}/` },
   ]);
   const articleJsonLd = buildArticleJsonLd(article, "/insights");
 
@@ -53,7 +53,7 @@ export default async function InsightDetailPage({
       <article className="py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
-            href="/insights"
+            href="/insights/"
             className="inline-flex items-center gap-2 text-[14px] text-[var(--ink-secondary)] studio-transition hover:text-[var(--ink-primary)]"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />

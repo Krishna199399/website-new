@@ -19,7 +19,7 @@ export function buildSiteGraphJsonLd() {
         "@id": orgId,
         name: siteConfig.brandName,
         description: siteConfig.brandTagline,
-        url: siteConfig.siteUrl,
+        url: absoluteUrl("/"),
         email: siteConfig.contactEmail,
         ...(siteConfig.whatsappNumber
           ? { telephone: `+${siteConfig.whatsappNumber.replace(/\D/g, "")}` }
@@ -88,13 +88,13 @@ export function buildSiteGraphJsonLd() {
         name: siteConfig.ownerName,
         jobTitle: siteConfig.roleTitle,
         worksFor: { "@id": orgId },
-        url: siteConfig.siteUrl,
+        url: absoluteUrl("/"),
         ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
       },
       {
         "@type": "WebSite",
         "@id": websiteId,
-        url: siteConfig.siteUrl,
+        url: absoluteUrl("/"),
         name: siteConfig.brandName,
         description: siteConfig.brandTagline,
         publisher: { "@id": orgId },
@@ -125,11 +125,11 @@ export function buildServiceJsonLd(service: ServiceDefinition) {
     name: service.title,
     description: service.summary,
     serviceType: service.categoryLabel,
-    url: absoluteUrl(`/services/${service.slug}`),
+    url: absoluteUrl(`/services/${service.slug}/`),
     provider: {
       "@type": "ProfessionalService",
       name: siteConfig.brandName,
-      url: siteConfig.siteUrl,
+      url: absoluteUrl("/"),
     },
     areaServed: siteConfig.serviceAreaLabel,
   };
@@ -146,7 +146,7 @@ export function buildArticleJsonLd(
     description: article.summary,
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
-    mainEntityOfPage: absoluteUrl(`${basePath}/${article.slug}`),
+    mainEntityOfPage: absoluteUrl(`${basePath}/${article.slug}/`),
     author: {
       "@type": "Person",
       name: siteConfig.ownerName,
@@ -154,7 +154,7 @@ export function buildArticleJsonLd(
     publisher: {
       "@type": "Organization",
       name: siteConfig.brandName,
-      url: siteConfig.siteUrl,
+      url: absoluteUrl("/"),
     },
   };
 }
@@ -178,7 +178,7 @@ export function buildToolJsonLd() {
     name: "Growth, SEO & AI Automation Audit Calculator",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any (Web Browser)",
-    url: absoluteUrl("/tools/growth-audit"),
+    url: absoluteUrl("/tools/growth-audit/"),
     offers: {
       "@type": "Offer",
       price: "0",
@@ -187,7 +187,7 @@ export function buildToolJsonLd() {
     provider: {
       "@type": "ProfessionalService",
       name: siteConfig.brandName,
-      url: siteConfig.siteUrl,
+      url: absoluteUrl("/"),
     },
   };
 }
@@ -197,7 +197,7 @@ export function buildContactPageJsonLd() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: `Contact ${siteConfig.brandName}`,
-    url: absoluteUrl("/contact"),
+    url: absoluteUrl("/contact/"),
     description:
       "Start a conversation via WhatsApp or email for fullstack builds, local/e-commerce SEO, or AI workflow automation.",
     mainEntity: {

@@ -70,7 +70,7 @@ export function LeadIntakeForm() {
     setSubmitState({ status: "submitting" });
 
     try {
-      const response = await fetch("/api/lead", {
+      const response = await fetch("/api/lead/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(validation.data),

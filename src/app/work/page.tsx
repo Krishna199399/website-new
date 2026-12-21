@@ -12,14 +12,14 @@ export const metadata: Metadata = {
   description:
     "Architecture breakdowns for local service websites, agency Next.js delivery systems, and e-commerce SEO + WhatsApp automation builds.",
   alternates: {
-    canonical: "/work",
+    canonical: "/work/",
   },
 };
 
 export default function WorkIndexPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Work", path: "/work" },
+    { name: "Work", path: "/work/" },
   ]);
 
   return (
@@ -79,7 +79,7 @@ export default function WorkIndexPage() {
                 </div>
 
                 <Link
-                  href={`/work/${study.slug}`}
+                  href={`/work/${study.slug}/`}
                   className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] studio-transition hover:text-[var(--accent-hover)]"
                 >
                   <span>Inspect full architecture</span>
