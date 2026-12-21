@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Code2, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { BrandMark } from "@/components/BrandMark";
 
 /**
  * Displays E-E-A-T authorship, local Belagavi identity, and direct verification links.
@@ -19,12 +20,7 @@ export function AuthorCard({
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3.5">
-          <span
-            aria-hidden="true"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-[8px] border-b-2 border-[var(--accent)] bg-[var(--ink-primary)] font-mono text-[13px] font-medium text-[var(--bg-card)]"
-          >
-            01
-          </span>
+          <BrandMark size="lg" />
           <div className="min-w-0">
             <p className="font-mono text-[11px] uppercase tracking-wide text-[var(--accent)]">
               Direct engineering author

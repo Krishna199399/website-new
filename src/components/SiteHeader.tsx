@@ -7,6 +7,7 @@ import { Menu, MessageSquare, X } from "lucide-react";
 import { isRouteActive, siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/contact";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { BrandMark } from "@/components/BrandMark";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -25,12 +26,7 @@ export function SiteHeader() {
           onClick={() => setMenuOpen(false)}
           className="flex min-w-0 items-center gap-2.5 text-[var(--ink-primary)] studio-transition hover:opacity-80"
         >
-          <span
-            aria-hidden="true"
-            className="grid h-6 w-6 shrink-0 place-items-center rounded-[6px] bg-[var(--ink-primary)] font-mono text-[11px] font-medium text-[var(--bg-card)]"
-          >
-            01
-          </span>
+          <BrandMark size="sm" />
           <span className="truncate text-[16px] font-medium tracking-[-0.01em] sm:text-[17px]">
             {siteConfig.brandName}
           </span>

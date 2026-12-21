@@ -8,6 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: [
           "Googlebot",
+          "Googlebot-Image",
           "Bingbot",
           "OAI-SearchBot",
           "ChatGPT-User",

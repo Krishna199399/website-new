@@ -8,6 +8,7 @@ import {
 } from "@/lib/contact";
 import { services } from "@/data/services";
 import { solutions } from "@/data/solutions";
+import { BrandMark } from "@/components/BrandMark";
 
 export function SiteFooter() {
   const phoneDigits = sanitizePhoneDigits(siteConfig.whatsappNumber);
@@ -27,12 +28,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-12 lg:gap-12">
           <div className="min-w-0 md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="grid h-6 w-6 place-items-center rounded-[6px] bg-[var(--ink-primary)] font-mono text-[11px] font-medium text-[var(--bg-card)]"
-              >
-                01
-              </span>
+              <BrandMark size="sm" />
               <span className="text-[17px] font-medium text-[var(--ink-primary)]">
                 {siteConfig.brandName}
               </span>

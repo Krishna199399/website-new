@@ -1,3 +1,6 @@
+/* eslint-disable @next/next/no-img-element */
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 
@@ -8,7 +11,10 @@ export const size = {
 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logoBuffer = await readFile(join(process.cwd(), "public/brand-logo.png"));
+  const logoSrc = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -33,7 +39,23 @@ export default function OpenGraphImage() {
             color: "#5e554a",
           }}
         >
-          <span>{siteConfig.brandName}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <img
+              src={logoSrc}
+              alt=""
+              width={48}
+              height={48}
+              style={{
+                borderRadius: "10px",
+                backgroundColor: "#ffffff",
+                border: "1px solid rgba(31,27,22,0.12)",
+                padding: "4px",
+              }}
+            />
+            <span style={{ color: "#1f1b16", fontWeight: 600 }}>
+              {siteConfig.brandName}
+            </span>
+          </div>
           <span>{siteConfig.serviceAreaLabel}</span>
         </div>
 
