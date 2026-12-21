@@ -58,6 +58,11 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    other: {
+      "msvalidate.01": "2EC4E014BB2FEC6241C19BFFABCC6DAE",
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
