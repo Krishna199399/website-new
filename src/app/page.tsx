@@ -28,8 +28,8 @@ import { ScrollThesisBand } from "@/components/ScrollThesisBand";
 import { SystemJourney } from "@/components/SystemJourney";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brandName} — Web Development, Belagavi Local SEO & AI Automation`,
-  description: `Fullstack websites, local SEO in ${siteConfig.city}, ${siteConfig.region}, e-commerce growth, and WhatsApp/email AI automation by ${siteConfig.ownerName}.`,
+  title: `${siteConfig.brandName} — Freelance Web Dev, Belagavi SEO & AI Automation`,
+  description: `Freelance fullstack websites, local SEO in ${siteConfig.city}, ${siteConfig.region}, e-commerce growth, and WhatsApp/email AI automation by ${siteConfig.ownerName}.`,
   alternates: {
     canonical: "/",
   },
@@ -58,12 +58,12 @@ function SolutionIcon({ slug }: { slug: string }) {
 export default function HomePage() {
   const waUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,
-    `Hi — I'd like to discuss a website, SEO, or automation build.`
+    `Hi ${siteConfig.ownerName} — I'd like to discuss a website, SEO, or automation project.`
   );
   const mailUrl = buildMailtoUrl(
     siteConfig.contactEmail,
     `Project inquiry — ${siteConfig.brandName}`,
-    "Hi,\n\nI'd like to discuss building or improving our website, search visibility, and lead follow-up.\n"
+    `Hi ${siteConfig.ownerName},\n\nI'd like to discuss building or improving a website, search visibility, and lead follow-up.\n`
   );
 
   return (

@@ -23,7 +23,7 @@ export interface SiteConfig {
 }
 
 function normalizeSiteUrl(rawUrl: string | undefined): string {
-  const fallback = "https://example.com";
+  const fallback = "https://krishnafreelance.tech";
   if (!rawUrl || !rawUrl.trim()) return fallback;
   const trimmed = rawUrl.trim().replace(/\/+$/, "");
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
@@ -33,18 +33,18 @@ function normalizeSiteUrl(rawUrl: string | undefined): string {
 }
 
 export const siteConfig: SiteConfig = {
-  brandName: process.env.NEXT_PUBLIC_BRAND_NAME?.trim() || "Krishna Digital",
+  brandName: process.env.NEXT_PUBLIC_BRAND_NAME?.trim() || "Krishna Freelance",
   brandTagline:
-    "Fullstack web development, Belagavi local & e-commerce SEO, and WhatsApp AI automation.",
+    "Freelance fullstack web development, Belagavi local & e-commerce SEO, and WhatsApp AI automation.",
   ownerName: process.env.NEXT_PUBLIC_OWNER_NAME?.trim() || "Krishna",
-  roleTitle: "Fullstack Developer, SEO Strategist & AI Automation Engineer",
+  roleTitle: "Freelance Fullstack Developer, SEO Strategist & AI Automation Engineer",
   siteUrl: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   city: process.env.NEXT_PUBLIC_CITY?.trim() || "Belagavi",
   region: process.env.NEXT_PUBLIC_REGION?.trim() || "Karnataka",
   countryCode: process.env.NEXT_PUBLIC_COUNTRY_CODE?.trim() || "IN",
   serviceAreaLabel:
     process.env.NEXT_PUBLIC_SERVICE_AREA?.trim() ||
-    "Belagavi, Karnataka · Agencies & E-Commerce Teams",
+    "Freelancer in Belagavi, Karnataka · Local, Agencies & E-Com",
   phoneDisplay:
     process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || "+91 81058 29199",
   // Digits with country code (91 for India) used for https://wa.me/918105829199
@@ -53,7 +53,7 @@ export const siteConfig: SiteConfig = {
     process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
     "krishnavhosmani1911@gmail.com",
   responseWindow: "Replies within 4 business hours",
-  availabilityNote: "Open for 2 new client builds or retainers this month",
+  availabilityNote: "Work directly with me — open for 2 freelance projects this month",
   sameAs: [
     // Add your real profiles before launch:
     // "https://github.com/your-handle",

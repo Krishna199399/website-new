@@ -18,7 +18,7 @@ export function SiteFooter() {
   const mailUrl = buildMailtoUrl(
     siteConfig.contactEmail,
     `Project inquiry — ${siteConfig.brandName}`,
-    `Hi ${siteConfig.ownerName},\n\nI would like to discuss building or improving our website, SEO, or automation workflow.\n`
+    `Hi ${siteConfig.ownerName},\n\nI would like to discuss building or improving a website, SEO, or automation workflow.\n`
   );
 
   return (

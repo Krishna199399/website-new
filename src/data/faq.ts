@@ -63,7 +63,7 @@ export const faqs: FaqItem[] = [
     question:
       "Why build with Next.js and TypeScript instead of a generic WordPress or no-code template?",
     answer:
-      "Server-rendered Next.js pages ship clean semantic HTML, predictable Core Web Vitals, dynamic sitemaps, and native JSON-LD structured data without heavy plugin bloat. It also lets us build custom interactive tools—like readiness calculators, portals, or booking workflows—directly on your own domain.",
+      "Server-rendered Next.js pages ship clean semantic HTML, predictable Core Web Vitals, dynamic sitemaps, and native JSON-LD structured data without heavy plugin bloat. It also lets me build custom interactive tools—like readiness calculators, portals, or booking workflows—directly on your own domain.",
     relatedPath: "/services/fullstack-apps",
     relatedLabel: "Fullstack web engineering",
   },
@@ -108,7 +108,7 @@ export const faqs: FaqItem[] = [
     question:
       "Can you automate lead capture or speed up an existing business website without rebuilding everything?",
     answer:
-      "Yes. When your existing storefront or marketing site already converts, we can wire standalone webhook intake, WhatsApp/email automation pipelines, or fix technical SEO bottlenecks, schema markup, and slow scripts without forcing an unnecessary redesign.",
+      "Yes. When your existing storefront or marketing site already converts, I can wire standalone webhook intake, WhatsApp/email automation pipelines, or fix technical SEO bottlenecks, schema markup, and slow scripts without forcing an unnecessary redesign.",
     relatedPath: "/tools/growth-audit",
     relatedLabel: "Score your current site",
   },

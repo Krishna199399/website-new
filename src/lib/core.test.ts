@@ -120,6 +120,8 @@ describe("schema JSON-LD builders", () => {
     const serialized = JSON.stringify(graph);
     expect(serialized).not.toContain("HowTo");
     expect(serialized).not.toContain("FAQPage");
+    expect(serialized).toContain("Krishna Freelance");
+    expect(serialized).toContain("https://krishnafreelance.tech");
     expect(serialized).toContain("Belagavi");
     expect(serialized).toContain("Karnataka");
     expect(serialized).toContain("+918105829199");

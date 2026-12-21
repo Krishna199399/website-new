@@ -13,7 +13,7 @@ interface CtaBandProps {
 export function CtaBand({
   heading = "Ready to turn searches into WhatsApp and email leads",
   description = "Share your current website or bottleneck. You will get a direct engineering and SEO breakdown—no inflated retainers or vague decks.",
-  whatsappContext = "Hi — I'd like a quick breakdown of how we can improve our website, SEO, or lead automation.",
+  whatsappContext = "Hi Krishna — I'd like a quick breakdown of how to improve my website, SEO, or lead automation.",
 }: CtaBandProps) {
   const waUrl = buildWhatsAppUrl(siteConfig.whatsappNumber, whatsappContext);
   const mailUrl = buildMailtoUrl(

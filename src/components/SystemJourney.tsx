@@ -29,7 +29,7 @@ const STAGES: JourneyStage[] = [
     id: "audit",
     tag: "Stage 01 · Discovery & search intent",
     title: "Map winnable buyer searches before writing code",
-    text: "Instead of chasing impossible global keywords, we map exact city, agency, or product queries your prospects search right before calling or messaging.",
+    text: "Instead of chasing impossible global keywords, I map exact city, agency, or product queries your prospects search right before calling or messaging.",
     outcome: "Clear URL & keyword blueprint built around buyer intent",
     href: "/tools/growth-audit",
     cta: "Run the 60-sec audit",
