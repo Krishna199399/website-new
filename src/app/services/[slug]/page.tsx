@@ -6,6 +6,7 @@ import { getServiceBySlug, services } from "@/data/services";
 import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
+import { DirectAnswerCard } from "@/components/DirectAnswerCard";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -69,6 +70,12 @@ export default async function ServiceDetailPage({
           <p className="mt-4 text-[17px] leading-7 text-[var(--ink-secondary)]">
             {service.summary}
           </p>
+
+          <DirectAnswerCard
+            text={service.directAnswer}
+            href="/pricing/"
+            linkLabel="See starting pricing"
+          />
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <section className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6">

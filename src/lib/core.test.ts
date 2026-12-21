@@ -7,6 +7,11 @@ import {
   validateLeadPayload,
 } from "./contact";
 import { evaluateGrowthAudit } from "./audit";
+import { validateConversionEvent } from "./analytics";
+import {
+  DEFAULT_INDEXNOW_KEY,
+  buildIndexNowPayload,
+} from "./indexnow";
 import {
   buildAboutPageJsonLd,
   buildBreadcrumbJsonLd,
@@ -25,6 +30,7 @@ import { caseStudies } from "../data/case-studies";
 import { faqs, featuredFaqs } from "../data/faq";
 import { insights } from "../data/insights";
 import { pricingFaqs, pricingTiers } from "../data/pricing";
+import { services } from "../data/services";
 import { solutions } from "../data/solutions";
 
 describe("contact helpers", () => {
@@ -244,6 +250,14 @@ describe("SEO & GEO FAQ dataset", () => {
       expect(sol.faq.length).toBeGreaterThanOrEqual(2);
     }
 
+    for (const service of services) {
+      expect(service.directAnswer.split(/\s+/).length).toBeGreaterThanOrEqual(25);
+    }
+
+    for (const study of caseStudies) {
+      expect(study.directAnswer.split(/\s+/).length).toBeGreaterThanOrEqual(25);
+    }
+
     expect(pricingTiers).toHaveLength(5);
     expect(pricingTiers.map((t) => t.minPriceInr)).toEqual([
       12000, 35000, 45000, 15000, 15000,
@@ -252,5 +266,42 @@ describe("SEO & GEO FAQ dataset", () => {
     expect(pricingSchema.mainEntity["@type"]).toBe("OfferCatalog");
     expect(pricingSchema.mainEntity.itemListElement).toHaveLength(5);
     expect(pricingFaqs.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("IndexNow & conversion telemetry helpers", () => {
+  it("builds valid host-scoped IndexNow payloads with deduplicated URLs", () => {
+    const payload = buildIndexNowPayload([
+      "https://krishnafreelance.tech/",
+      "https://krishnafreelance.tech/",
+      "https://krishnafreelance.tech/services/",
+      "https://evil-domain.example/phish/",
+    ]);
+    expect(payload.host).toBe("krishnafreelance.tech");
+    expect(payload.key).toBe(DEFAULT_INDEXNOW_KEY);
+    expect(payload.keyLocation).toBe(
+      `https://krishnafreelance.tech/${DEFAULT_INDEXNOW_KEY}.txt`
+    );
+    expect(payload.urlList).toEqual([
+      "https://krishnafreelance.tech/",
+      "https://krishnafreelance.tech/services/",
+    ]);
+  });
+
+  it("validates conversion telemetry events and blocks unsupported event names", () => {
+    expect(
+      validateConversionEvent({ event: "unsupported_event", path: "/" }).ok
+    ).toBe(false);
+
+    const ok = validateConversionEvent({
+      event: "whatsapp_click",
+      path: "pricing/",
+      label: "  Enquire   on WhatsApp ",
+    });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) {
+      expect(ok.data.path).toBe("/pricing/");
+      expect(ok.data.label).toBe("Enquire on WhatsApp");
+    }
   });
 });

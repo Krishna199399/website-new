@@ -6,6 +6,7 @@ export interface ServiceDefinition {
   shortTitle: string;
   headline: string;
   summary: string;
+  directAnswer: string;
   metaDescription: string;
   idealFor: string[];
   deliverables: string[];
@@ -24,6 +25,8 @@ export const services: ServiceDefinition[] = [
     headline: "Fast websites and custom web applications built for real revenue",
     summary:
       "Server-rendered marketing sites, booking flows, client portals, and custom Next.js storefronts engineered with clean semantic HTML and sub-second page transitions.",
+    directAnswer:
+      "Krishna Freelance builds server-rendered Next.js and TypeScript websites, portals, and e-commerce storefronts starting from ₹12,000 for local business sites and ₹35,000 for custom web applications—with direct WhatsApp intake, Core Web Vitals optimization, and 100% Git and domain ownership.",
     metaDescription:
       "Custom Next.js websites, booking systems, portals, and e-commerce storefronts built with technical SEO and Core Web Vitals baked in from day one.",
     idealFor: [
@@ -75,6 +78,8 @@ export const services: ServiceDefinition[] = [
     headline: "Rank for buyer-intent searches in your city and product categories",
     summary:
       "Structured site architecture, dedicated service and category pages, LocalBusiness and Product JSON-LD, and clear answer-first copy that performs in Google Search and AI answer engines.",
+    directAnswer:
+      "Local and technical SEO works by aligning fast Next.js landing pages, clean URL hierarchies, Google Business Profile NAP signals, and valid Schema.org JSON-LD around specific buyer searches—targeting Belagavi city services, agency builds, and e-commerce categories instead of broad single-word buzzwords.",
     metaDescription:
       "Local SEO, technical Next.js SEO audits, e-commerce schema markup, and buyer-intent content architecture built to capture inbound leads.",
     idealFor: [
@@ -132,6 +137,8 @@ export const services: ServiceDefinition[] = [
     headline: "Respond to every inquiry in seconds on WhatsApp and email",
     summary:
       "Practical AI and webhook workflows that qualify inbound leads, follow up on WhatsApp and email, sync CRM records, and remove hours of manual copy-paste admin work.",
+    directAnswer:
+      "WhatsApp and AI lead automation starts from ₹15,000 and connects website forms, webhooks, Meta WhatsApp Cloud API, and email alerts—confirming customer inquiries immediately, capturing structured requirements, and routing clean briefs to your inbox without off-policy AI hallucinations.",
     metaDescription:
       "Custom WhatsApp and email lead automation, CRM integrations, e-commerce follow-ups, and reliable AI workflows with human guardrails.",
     idealFor: [

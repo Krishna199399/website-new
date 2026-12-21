@@ -6,6 +6,7 @@ import { caseStudies, getCaseStudyBySlug } from "@/data/case-studies";
 import { buildBreadcrumbJsonLd, buildCaseStudyJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
+import { DirectAnswerCard } from "@/components/DirectAnswerCard";
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -81,6 +82,13 @@ export default async function CaseStudyDetailPage({
           <p className="mt-4 text-[17px] leading-7 text-[var(--ink-secondary)]">
             {study.summary}
           </p>
+
+          <DirectAnswerCard
+            label="Architecture summary"
+            text={study.directAnswer}
+            href="/pricing/"
+            linkLabel="Compare build scopes"
+          />
 
           <div className="mt-8 grid gap-4 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 sm:grid-cols-3">
             {study.metricsToPopulate.map((metric) => (

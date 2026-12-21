@@ -12,6 +12,7 @@ import {
   type ClientSegment,
   type LeadPayload,
 } from "@/lib/contact";
+import { trackConversionEvent } from "@/lib/analytics";
 
 interface SubmitState {
   status: "idle" | "submitting" | "submitted" | "error";
@@ -96,6 +97,11 @@ export function LeadIntakeForm() {
       }
 
       const summary = body.summaryText ?? formatLeadSummary(validation.data);
+      trackConversionEvent({
+        event: "lead_form_submit",
+        path: "/contact/",
+        label: `${validation.data.businessType}:${validation.data.serviceInterest}`,
+      });
       setSubmitState({
         status: "submitted",
         deliveryMode: body.deliveryMode ?? "direct-handoff",

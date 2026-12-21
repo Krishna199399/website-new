@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import SmoothScroll from "@/components/SmoothScroll";
 import { BlueprintPaper } from "@/components/StudioMotifs";
+import { Analytics } from "@/components/Analytics";
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col text-[var(--ink-primary)]">
         <JsonLd id="site-schema-graph" data={siteGraph} />
+        <Analytics />
         <BlueprintPaper />
         <SmoothScroll>
           <div className="relative z-10 flex min-h-full flex-1 flex-col">

@@ -9,6 +9,7 @@ export interface CaseStudy {
   segmentLabel: string;
   title: string;
   summary: string;
+  directAnswer: string;
   publishedAt: string;
   challenge: string;
   architectureBuilt: string[];
@@ -35,6 +36,8 @@ export const caseStudies: CaseStudy[] = [
     title: "Indian E-Commerce & Digital Publishing Platform with WhatsApp Cart Recovery",
     summary:
       "Anonymized production build: Next.js + Supabase + Razorpay storefront selling physical and digital products with a protected reader, dispatch portal, and Meta WhatsApp Cloud automation.",
+    directAnswer:
+      "This production build combined physical e-commerce and paid digital guides inside a single Next.js + Supabase + Razorpay platform, pairing Indian pincode validation and dispatch portals with Meta WhatsApp Cloud order alerts, 24-hour cooled-down cart recovery, and rule-based catalog assistance.",
     publishedAt: "2026-12-17",
     challenge:
       "The business needed to sell physical inventory alongside paid digital guidebooks, support Indian pincode delivery and Razorpay payments, protect digital content from unauthorized redistribution, and follow up on abandoned carts automatically without manual staff effort.",
@@ -76,6 +79,8 @@ export const caseStudies: CaseStudy[] = [
     title: "Headless CMS Training Academy, SEO Architecture & Student Portal",
     summary:
       "Anonymized production build: Next.js 16 + Payload CMS 3 platform combining course pages, paginated blog publishing, SEO/redirect plugins, a student portal, and Playwright + Vitest test coverage.",
+    directAnswer:
+      "Built on Next.js 16 and Payload CMS 3 with SQLite, this anonymized platform let academy editors publish courses and articles independently while preserving URL redirects, automated sitemap coverage, an authenticated student portal, and Vitest + Playwright regression checks.",
     publishedAt: "2026-12-17",
     challenge:
       "An academy needed marketing teams to manage course pages, media galleries, and editorial articles independently while maintaining clean SEO redirects, a dedicated student portal, and automated pre-deploy regression tests.",
@@ -116,6 +121,8 @@ export const caseStudies: CaseStudy[] = [
     title: "Multi-Tier Field CRM, POS Billing & E-Commerce Operations Suite",
     summary:
       "Anonymized production build: React 19 + Vite platform pairing a public storefront and checkout with POS billing, inventory tracking, KYC verification, field visit logging, and hierarchical manager analytics.",
+    directAnswer:
+      "Designed for multi-tier distribution networks, this anonymized React 19 application unified a customer-facing storefront, POS billing, batch inventory, KYC approvals, and district/zonal manager commission analytics into one role-scoped web operations portal.",
     publishedAt: "2026-12-17",
     challenge:
       "Regional distribution teams needed one unified web application serving public online shoppers alongside field advisors, stock shops, POS counters, KYC/payout approvals, and multi-level area/zonal/state performance dashboards.",
@@ -156,6 +163,8 @@ export const caseStudies: CaseStudy[] = [
     title: "B2B Consulting Website with Technical SEO & Rate-Limited Lead Intake",
     summary:
       "Anonymized production build: Next.js B2B consulting site with dynamic service routes, programmatic sitemap/robots generation, Zod form validation, IP rate-limiting, honeypot spam protection, and SMTP lead delivery.",
+    directAnswer:
+      "Engineered in Next.js for a B2B consultancy under NDA, this system combined clean dynamic service landing pages and programmatic sitemap/robots routes with an IP rate-limited, Zod-validated, honeypot-protected contact endpoint and automated SMTP dispatch.",
     publishedAt: "2026-12-17",
     challenge:
       "A specialized B2B consulting firm needed dedicated capability and service landing pages engineered to index cleanly while protecting inquiry endpoints from spam and unreliable form submissions.",

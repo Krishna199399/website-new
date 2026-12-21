@@ -12,6 +12,7 @@ import {
   type VisibilityStatus,
 } from "@/lib/audit";
 import { buildMailtoUrl, buildWhatsAppUrl, type ClientSegment } from "@/lib/contact";
+import { trackConversionEvent } from "@/lib/analytics";
 
 const INITIAL_INPUT: AuditInput = {
   segment: "local",
@@ -331,6 +332,13 @@ export function GrowthAuditTool() {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackConversionEvent({
+                event: "growth_audit_complete",
+                path: "/tools/growth-audit/",
+                label: `whatsapp:${input.segment}:${result.overallScore}`,
+              })
+            }
             className="studio-btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[var(--ink-primary)] px-4 text-[14px] font-medium text-[var(--bg-card)] hover:bg-[#322c24]"
           >
             <MessageSquare className="h-4 w-4" strokeWidth={1.5} />
@@ -339,6 +347,13 @@ export function GrowthAuditTool() {
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <a
               href={mailUrl}
+              onClick={() =>
+                trackConversionEvent({
+                  event: "growth_audit_complete",
+                  path: "/tools/growth-audit/",
+                  label: `email:${input.segment}:${result.overallScore}`,
+                })
+              }
               className="studio-btn inline-flex h-11 items-center justify-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-raised)] px-3 text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[#e7dfd3]"
             >
               <Mail className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.5} />
@@ -346,6 +361,13 @@ export function GrowthAuditTool() {
             </a>
             <Link
               href={contactHref}
+              onClick={() =>
+                trackConversionEvent({
+                  event: "growth_audit_complete",
+                  path: "/tools/growth-audit/",
+                  label: `brief:${input.segment}:${result.overallScore}`,
+                })
+              }
               className="studio-btn inline-flex h-11 items-center justify-center gap-1.5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-3 text-[13px] font-medium text-[var(--accent)] hover:bg-[var(--bg-raised)]"
             >
               <span>Edit & submit</span>
