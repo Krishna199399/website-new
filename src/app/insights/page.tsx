@@ -1,20 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { insights } from "@/data/insights";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "SEO, Web Engineering & AI Automation Guides",
   description:
     "Practical guides on ranking local and e-commerce websites, avoiding broad-keyword traps, and building reliable WhatsApp lead automation.",
-  alternates: {
-    canonical: "/insights/",
-  },
-};
+  path: "/insights/",
+});
 
 export default function InsightsIndexPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

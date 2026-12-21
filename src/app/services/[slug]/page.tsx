@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { getServiceBySlug, services } from "@/data/services";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
@@ -21,13 +22,11 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return {};
 
-  return {
+  return buildPageMetadata({
     title: service.title,
     description: service.metaDescription,
-    alternates: {
-      canonical: `/services/${service.slug}/`,
-    },
-  };
+    path: `/services/${service.slug}/`,
+  });
 }
 
 export default async function ServiceDetailPage({

@@ -1,21 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { services } from "@/data/services";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Services — Fullstack Apps, Local & E-Commerce SEO, AI Automation",
   description:
     "Explore fullstack web development, local/technical/e-commerce SEO, and WhatsApp/email AI automation services built as one cohesive lead engine.",
-  alternates: {
-    canonical: "/services/",
-  },
-};
+  path: "/services/",
+});
 
 export default function ServicesIndexPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

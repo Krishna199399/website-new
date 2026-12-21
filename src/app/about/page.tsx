@@ -1,20 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Code2, Mail, MapPin, MessageSquare } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildAboutPageJsonLd, buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
 import { SplitText } from "@/components/motion";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: `About ${siteConfig.ownerName} — Solo Fullstack Developer, SEO & AI Engineer`,
   description: `Work directly with ${siteConfig.ownerName} in ${siteConfig.city}, ${siteConfig.region} on fast Next.js web applications, buyer-intent local & e-commerce SEO, and WhatsApp lead automation.`,
-  alternates: {
-    canonical: "/about/",
-  },
-};
+  path: "/about/",
+});
 
 const CORE_PRINCIPLES = [
   {

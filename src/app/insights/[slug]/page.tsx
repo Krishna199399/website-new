@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getInsightBySlug, insights } from "@/data/insights";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { AuthorCard } from "@/components/AuthorCard";
@@ -21,13 +22,14 @@ export async function generateMetadata({
   const article = getInsightBySlug(slug);
   if (!article) return {};
 
-  return {
+  return buildPageMetadata({
     title: article.title,
     description: article.metaDescription,
-    alternates: {
-      canonical: `/insights/${article.slug}/`,
-    },
-  };
+    path: `/insights/${article.slug}/`,
+    type: "article",
+    publishedTime: article.publishedAt,
+    modifiedTime: article.updatedAt ?? article.publishedAt,
+  });
 }
 
 export default async function InsightDetailPage({

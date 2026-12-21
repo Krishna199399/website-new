@@ -35,7 +35,7 @@ function Word({
   range: [number, number];
   progress: MotionValue<number>;
 }) {
-  const opacity = useTransform(progress, range, [0.22, 1]);
+  const opacity = useTransform(progress, range, [0.58, 1]);
   return <motion.span style={{ opacity }}>{word} </motion.span>;
 }
 
@@ -50,9 +50,9 @@ function ScrollWords({ text }: { text: string }) {
   return (
     <p
       ref={ref}
-      aria-label={text}
       className="text-[22px] leading-[1.45] tracking-[-0.015em] text-[#f7f4ee] sm:text-[26px]"
     >
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {words.map((word, idx) => (
           <Word

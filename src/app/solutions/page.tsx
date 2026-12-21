@@ -1,20 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { solutions } from "@/data/solutions";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Solutions for Local Businesses, Agencies & E-Commerce Brands",
   description:
     "Tailored web engineering, local/e-commerce SEO, and WhatsApp lead automation playbooks built for city businesses, agencies, and online stores.",
-  alternates: {
-    canonical: "/solutions/",
-  },
-};
+  path: "/solutions/",
+});
 
 export default function SolutionsIndexPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

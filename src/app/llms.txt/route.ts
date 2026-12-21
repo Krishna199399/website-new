@@ -24,6 +24,7 @@ export function buildLlmsTxtContent(): string {
     `- [60-Second Growth Audit Tool](${absoluteUrl("/tools/growth-audit/")}): Interactive readiness scorecard across web foundation, search visibility, and automation`,
     `- [FAQ](${absoluteUrl("/faq/")}): Direct answers on timelines, ownership, technical SEO, and NDA safety`,
     `- [Contact](${absoluteUrl("/contact/")}): Direct WhatsApp (${siteConfig.phoneDisplay}) and email (${siteConfig.contactEmail}) intake`,
+    `- [RSS Feed](${absoluteUrl("/rss.xml")}): RSS 2.0 updates for guides and anonymized case study blueprints`,
     "",
     "## Services",
     ...services.map(

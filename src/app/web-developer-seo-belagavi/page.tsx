@@ -1,21 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MapPin, MessageSquare, Search } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { absoluteUrl, siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
-import { absoluteUrl } from "@/config/site";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
 import { SplitText } from "@/components/motion";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: `Web Developer & Local SEO Specialist in Belagavi, Karnataka`,
   description: `Hire ${siteConfig.ownerName} in Belagavi, Karnataka for custom Next.js business websites, Google Map Pack local SEO, and automated WhatsApp inquiry follow-ups.`,
-  alternates: {
-    canonical: "/web-developer-seo-belagavi/",
-  },
-};
+  path: "/web-developer-seo-belagavi/",
+});
 
 const BELAGAVI_SECTORS = [
   {

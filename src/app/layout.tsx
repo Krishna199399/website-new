@@ -41,6 +41,14 @@ export const metadata: Metadata = {
   description: siteConfig.brandTagline,
   alternates: {
     canonical: absoluteUrl("/"),
+    types: {
+      "application/rss+xml": [
+        {
+          url: absoluteUrl("/rss.xml"),
+          title: `${siteConfig.brandName} RSS Feed`,
+        },
+      ],
+    },
   },
   openGraph: {
     type: "website",

@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Info, MessageSquare } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/metadata";
 import {
   buildBreadcrumbJsonLd,
   buildPricingCatalogJsonLd,
@@ -17,13 +17,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: `Pricing — Website, Local SEO, E-Commerce & WhatsApp Automation (Starting ₹12,000)`,
   description: `Transparent starting prices at ${siteConfig.brandName}: Local business website + SEO from ₹12,000, WhatsApp automation from ₹15,000, AI chatbot / automation from ₹15,000, Custom web apps from ₹35,000, and E-commerce from ₹45,000.`,
-  alternates: {
-    canonical: "/pricing/",
-  },
-};
+  path: "/pricing/",
+});
 
 export default function PricingPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

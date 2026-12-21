@@ -53,13 +53,13 @@ export function SplitText({
   return (
     <motion.span
       className={className}
-      aria-label={text}
       initial="hidden"
       {...(immediate
         ? { animate: "show" }
         : { whileInView: "show", viewport: { once: true, margin: "0px 0px -6% 0px" } })}
       transition={{ delayChildren: delay, staggerChildren: stagger }}
     >
+      <span className="sr-only">{text}</span>
       {words.map((word, idx) => (
         <Fragment key={`${word}-${idx}`}>
           <span className="word-mask" aria-hidden="true">

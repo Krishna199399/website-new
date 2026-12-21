@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { caseStudies, getCaseStudyBySlug } from "@/data/case-studies";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd, buildCaseStudyJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
@@ -21,13 +22,14 @@ export async function generateMetadata({
   const study = getCaseStudyBySlug(slug);
   if (!study) return {};
 
-  return {
+  return buildPageMetadata({
     title: study.title,
     description: study.summary,
-    alternates: {
-      canonical: `/work/${study.slug}/`,
-    },
-  };
+    path: `/work/${study.slug}/`,
+    type: "article",
+    publishedTime: study.publishedAt,
+    modifiedTime: study.publishedAt,
+  });
 }
 
 export default async function CaseStudyDetailPage({

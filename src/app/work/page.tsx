@@ -1,20 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { caseStudies } from "@/data/case-studies";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Work & System Blueprints",
   description:
     "Architecture breakdowns for local service websites, agency Next.js delivery systems, and e-commerce SEO + WhatsApp automation builds.",
-  alternates: {
-    canonical: "/work/",
-  },
-};
+  path: "/work/",
+});
 
 export default function WorkIndexPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

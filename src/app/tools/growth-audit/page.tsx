@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
 import { buildBreadcrumbJsonLd, buildToolJsonLd } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/JsonLd";
 import { GrowthAuditTool } from "@/components/GrowthAuditTool";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Free Website, SEO & AI Automation Audit Calculator",
   description:
     "Score your website foundation, local or e-commerce search visibility, and WhatsApp lead follow-up speed in 60 seconds and get an ordered action plan.",
-  alternates: {
-    canonical: "/tools/growth-audit/",
-  },
-};
+  path: "/tools/growth-audit/",
+});
 
 export default function GrowthAuditPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

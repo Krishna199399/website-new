@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
@@ -7,17 +6,16 @@ import {
   buildWhatsAppUrl,
   sanitizePhoneDigits,
 } from "@/lib/contact";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd, buildContactPageJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadIntakeForm } from "@/components/LeadIntakeForm";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: `Contact ${siteConfig.ownerName} in ${siteConfig.city} — WhatsApp & Email`,
   description: `Start a conversation with ${siteConfig.ownerName} in ${siteConfig.city}, ${siteConfig.region} via WhatsApp (${siteConfig.phoneDisplay}) or email for websites, local/e-commerce SEO, or AI automation.`,
-  alternates: {
-    canonical: "/contact/",
-  },
-};
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

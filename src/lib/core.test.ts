@@ -8,6 +8,7 @@ import {
 } from "./contact";
 import { evaluateGrowthAudit } from "./audit";
 import { validateConversionEvent } from "./analytics";
+import { buildPageMetadata } from "./metadata";
 import {
   DEFAULT_INDEXNOW_KEY,
   buildIndexNowPayload,
@@ -241,6 +242,7 @@ describe("SEO & GEO FAQ dataset", () => {
   it("keeps insights, solutions, and pricing free of placeholders and full of direct answers", () => {
     const serializedInsights = JSON.stringify(insights);
     expect(serializedInsights).not.toContain("[city]");
+    expect(insights.length).toBeGreaterThanOrEqual(5);
     for (const article of insights) {
       expect(article.directAnswer.split(/\s+/).length).toBeGreaterThanOrEqual(25);
     }
@@ -303,5 +305,34 @@ describe("IndexNow & conversion telemetry helpers", () => {
       expect(ok.data.path).toBe("/pricing/");
       expect(ok.data.label).toBe("Enquire on WhatsApp");
     }
+  });
+});
+
+describe("page metadata builder", () => {
+  it("generates exact per-route canonical, OpenGraph, and Twitter metadata", () => {
+    const webMeta = buildPageMetadata({
+      title: "Pricing",
+      description: "Transparent pricing starting ₹12,000.",
+      path: "/pricing",
+    });
+    expect(webMeta.alternates?.canonical).toBe("/pricing/");
+    expect(webMeta.openGraph?.url).toBe("https://krishnafreelance.tech/pricing/");
+    expect(webMeta.openGraph?.title).toBe("Pricing | Krishna Freelance");
+    expect(webMeta.twitter?.title).toBe("Pricing | Krishna Freelance");
+
+    const articleMeta = buildPageMetadata({
+      title: "Cart Recovery Guide",
+      description: "Architecture notes.",
+      path: "/insights/cart-recovery/",
+      type: "article",
+      publishedTime: "2026-12-22",
+      modifiedTime: "2026-12-22",
+    });
+    expect(articleMeta.alternates?.canonical).toBe("/insights/cart-recovery/");
+    expect(articleMeta.openGraph).toMatchObject({
+      type: "article",
+      url: "https://krishnafreelance.tech/insights/cart-recovery/",
+      publishedTime: "2026-12-22",
+    });
   });
 });

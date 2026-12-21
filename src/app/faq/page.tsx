@@ -1,19 +1,17 @@
-import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { faqs } from "@/data/faq";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqSection } from "@/components/FaqSection";
 import { CtaBand } from "@/components/CtaBand";
 import { SplitText } from "@/components/motion";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: `FAQ — Belagavi Websites, Local SEO & WhatsApp Automation`,
   description: `Clear answers on website engineering, local SEO timelines in ${siteConfig.city}, e-commerce Razorpay + WhatsApp automation, and NDA-safe agency partnerships.`,
-  alternates: {
-    canonical: "/faq/",
-  },
-};
+  path: "/faq/",
+});
 
 export default function FaqPage() {
   const breadcrumb = buildBreadcrumbJsonLd([

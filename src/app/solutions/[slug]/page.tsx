@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getSolutionBySlug, solutions } from "@/data/solutions";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { CtaBand } from "@/components/CtaBand";
@@ -20,13 +21,11 @@ export async function generateMetadata({
   const solution = getSolutionBySlug(slug);
   if (!solution) return {};
 
-  return {
+  return buildPageMetadata({
     title: `${solution.audienceTitle} — ${solution.headline}`,
     description: solution.metaDescription,
-    alternates: {
-      canonical: `/solutions/${solution.slug}/`,
-    },
-  };
+    path: `/solutions/${solution.slug}/`,
+  });
 }
 
 export default async function SolutionDetailPage({
