@@ -8,8 +8,10 @@ import {
 } from "./contact";
 import { evaluateGrowthAudit } from "./audit";
 import {
+  buildAboutPageJsonLd,
   buildBreadcrumbJsonLd,
   buildContactPageJsonLd,
+  buildPricingCatalogJsonLd,
   buildSiteGraphJsonLd,
   buildToolJsonLd,
 } from "./schema";
@@ -21,6 +23,9 @@ import {
 } from "../config/site";
 import { caseStudies } from "../data/case-studies";
 import { faqs, featuredFaqs } from "../data/faq";
+import { insights } from "../data/insights";
+import { pricingFaqs, pricingTiers } from "../data/pricing";
+import { solutions } from "../data/solutions";
 
 describe("contact helpers", () => {
   it("sanitizes phone numbers safely and drops short values", () => {
@@ -133,6 +138,13 @@ describe("schema JSON-LD builders", () => {
     expect(serialized).toContain("Karnataka");
     expect(serialized).toContain("+918105829199");
     expect(serialized).toContain("krishnavhosmani1911@gmail.com");
+    expect(serialized).toContain("https://krishnafreelance.tech/brand-logo.png");
+    expect(serialized).toContain("https://github.com/Krishna199399");
+
+    const aboutProfile = buildAboutPageJsonLd();
+    expect(aboutProfile["@type"]).toBe("ProfilePage");
+    expect(aboutProfile.url).toBe("https://krishnafreelance.tech/about/");
+    expect(aboutProfile.mainEntity.sameAs).toContain("https://github.com/Krishna199399");
 
     const breadcrumb = buildBreadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -158,6 +170,8 @@ describe("trailing-slash URL normalization", () => {
     expect(withTrailingSlash("/")).toBe("/");
     expect(withTrailingSlash("/services")).toBe("/services/");
     expect(withTrailingSlash("/services/")).toBe("/services/");
+    expect(withTrailingSlash("/brand-logo.png")).toBe("/brand-logo.png");
+    expect(withTrailingSlash("/sitemap.xml")).toBe("/sitemap.xml");
     expect(withTrailingSlash("/contact?segment=local#form")).toBe(
       "/contact/?segment=local#form"
     );
@@ -165,6 +179,9 @@ describe("trailing-slash URL normalization", () => {
     expect(absoluteUrl("/")).toBe("https://krishnafreelance.tech/");
     expect(absoluteUrl("/services/fullstack-apps")).toBe(
       "https://krishnafreelance.tech/services/fullstack-apps/"
+    );
+    expect(absoluteUrl("/brand-logo.png")).toBe(
+      "https://krishnafreelance.tech/brand-logo.png"
     );
 
     for (const item of siteConfig.nav) {
@@ -213,5 +230,27 @@ describe("SEO & GEO FAQ dataset", () => {
       expect(item.relatedPath.startsWith("/")).toBe(true);
       expect(item.relatedPath.endsWith("/")).toBe(true);
     }
+  });
+
+  it("keeps insights, solutions, and pricing free of placeholders and full of direct answers", () => {
+    const serializedInsights = JSON.stringify(insights);
+    expect(serializedInsights).not.toContain("[city]");
+    for (const article of insights) {
+      expect(article.directAnswer.split(/\s+/).length).toBeGreaterThanOrEqual(25);
+    }
+
+    for (const sol of solutions) {
+      expect(sol.directAnswer.split(/\s+/).length).toBeGreaterThanOrEqual(20);
+      expect(sol.faq.length).toBeGreaterThanOrEqual(2);
+    }
+
+    expect(pricingTiers).toHaveLength(5);
+    expect(pricingTiers.map((t) => t.minPriceInr)).toEqual([
+      12000, 35000, 45000, 15000, 15000,
+    ]);
+    const pricingSchema = buildPricingCatalogJsonLd(pricingTiers);
+    expect(pricingSchema.mainEntity["@type"]).toBe("OfferCatalog");
+    expect(pricingSchema.mainEntity.itemListElement).toHaveLength(5);
+    expect(pricingFaqs.length).toBeGreaterThanOrEqual(3);
   });
 });

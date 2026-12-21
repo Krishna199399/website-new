@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { getInsightBySlug, insights } from "@/data/insights";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
+import { AuthorCard } from "@/components/AuthorCard";
 import { CtaBand } from "@/components/CtaBand";
 
 export function generateStaticParams() {
@@ -61,7 +62,11 @@ export default async function InsightDetailPage({
           </Link>
 
           <p className="mt-6 font-mono text-[12px] text-[var(--accent)]">
-            {article.category} · {article.publishedAt} · {article.readTime}
+            {article.category} · Published {article.publishedAt}
+            {article.updatedAt && article.updatedAt !== article.publishedAt
+              ? ` · Updated ${article.updatedAt}`
+              : ""}{" "}
+            · {article.readTime}
           </p>
           <h1 className="mt-2 text-[32px] font-medium leading-[1.12] tracking-[-0.02em] sm:text-[40px]">
             {article.title}
@@ -144,6 +149,8 @@ export default async function InsightDetailPage({
               </table>
             </section>
           ) : null}
+
+          <AuthorCard />
         </div>
       </article>
 

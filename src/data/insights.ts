@@ -6,6 +6,7 @@ export interface InsightArticle {
   summary: string;
   metaDescription: string;
   publishedAt: string;
+  updatedAt?: string;
   readTime: string;
   directAnswer: string;
   sections: Array<{
@@ -31,6 +32,7 @@ export const insights: InsightArticle[] = [
     metaDescription:
       "Why single-word keywords fail for new websites and how dedicated service, city, comparison, and micro-tool pages generate qualified WhatsApp and email leads.",
     publishedAt: "2026-12-17",
+    updatedAt: "2026-12-22",
     readTime: "4 min read",
     directAnswer:
       "A new website should not target single-word terms like 'website', 'application', or 'SEO', because global SaaS brands and directories control page one. Instead, combine dedicated service-plus-city pages, niche solution pages, real case studies, and interactive diagnostic tools so visitors with an immediate problem find your site and message you on WhatsApp or email.",
@@ -38,7 +40,7 @@ export const insights: InsightArticle[] = [
       {
         heading: "1. Separate vanity impressions from commercial buyer intent",
         paragraphs: [
-          "Someone searching 'SEO' could be a student looking for a definition. Someone searching 'local SEO and website developer in [city]' or 'automate Shopify WhatsApp follow up' has budget and an active bottleneck.",
+          "Someone searching 'SEO' could be a student looking for a definition. Someone searching 'local SEO and website developer in Belagavi' or 'automate Shopify WhatsApp follow up' has budget and an active bottleneck.",
           "Every page on your site should map cleanly to one clear service or buyer segment instead of cramming every skill onto a single homepage.",
         ],
       },
@@ -48,8 +50,8 @@ export const insights: InsightArticle[] = [
           "Search engines and AI answer engines look for clear entity alignment: what you do, who you serve, and where you operate.",
         ],
         bullets: [
-          "One focused URL per core service (/services/fullstack-apps, /services/local-technical-seo, /services/ai-automation)",
-          "One focused URL per core buyer segment (/solutions/local-businesses, /solutions/digital-agencies, /solutions/ecommerce-brands)",
+          "One focused URL per core service (/services/fullstack-apps/, /services/local-technical-seo/, /services/ai-automation/)",
+          "One focused URL per core buyer segment (/solutions/local-businesses/, /solutions/digital-agencies/, /solutions/ecommerce-brands/)",
           "Consistent Name, Phone, Email, and LocalBusiness schema across every footer and contact page",
         ],
       },
@@ -81,6 +83,7 @@ export const insights: InsightArticle[] = [
     metaDescription:
       "Practical blueprint for connecting website forms, WhatsApp messages, and email alerts with bounded AI summarization and CRM sync.",
     publishedAt: "2026-12-17",
+    updatedAt: "2026-12-22",
     readTime: "4 min read",
     directAnswer:
       "Most local businesses and online stores lose warm leads between inquiry and first reply. A practical automation workflow validates the visitor's request, confirms their goal on WhatsApp or email immediately, captures 2–3 qualifying details, and notifies the owner with a concise brief ready to close.",
@@ -114,6 +117,7 @@ export const insights: InsightArticle[] = [
     metaDescription:
       "Pre-launch engineering checklist for agencies shipping Next.js client websites: redirects, schema validation, crawlability, and conversion handoff.",
     publishedAt: "2026-12-17",
+    updatedAt: "2026-12-22",
     readTime: "3 min read",
     directAnswer:
       "Before launching any agency client build, verify server-rendered metadata, exact canonical URLs, 301 redirect coverage from legacy pages, valid non-deprecated Schema.org JSON-LD, accessible mobile forms, and live event tracking on WhatsApp and email conversions.",

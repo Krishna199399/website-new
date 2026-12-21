@@ -7,6 +7,8 @@ export function buildSiteGraphJsonLd() {
   const orgId = `${siteConfig.siteUrl}/#organization`;
   const personId = `${siteConfig.siteUrl}/#person`;
   const websiteId = `${siteConfig.siteUrl}/#website`;
+  const logoUrl = absoluteUrl("/brand-logo.png");
+  const socialImageUrl = absoluteUrl("/opengraph-image");
 
   const hasCustomIdentity =
     siteConfig.city !== "Your City" && siteConfig.city.length > 0;
@@ -20,6 +22,13 @@ export function buildSiteGraphJsonLd() {
         name: siteConfig.brandName,
         description: siteConfig.brandTagline,
         url: absoluteUrl("/"),
+        logo: {
+          "@type": "ImageObject",
+          url: logoUrl,
+          width: 512,
+          height: 512,
+        },
+        image: socialImageUrl,
         email: siteConfig.contactEmail,
         ...(siteConfig.whatsappNumber
           ? { telephone: `+${siteConfig.whatsappNumber.replace(/\D/g, "")}` }
@@ -88,7 +97,16 @@ export function buildSiteGraphJsonLd() {
         name: siteConfig.ownerName,
         jobTitle: siteConfig.roleTitle,
         worksFor: { "@id": orgId },
-        url: absoluteUrl("/"),
+        url: absoluteUrl("/about/"),
+        image: logoUrl,
+        ...(hasCustomIdentity
+          ? {
+              homeLocation: {
+                "@type": "Place",
+                name: `${siteConfig.city}, ${siteConfig.region}, ${siteConfig.countryCode}`,
+              },
+            }
+          : {}),
         ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
       },
       {
@@ -136,7 +154,9 @@ export function buildServiceJsonLd(service: ServiceDefinition) {
 }
 
 export function buildArticleJsonLd(
-  article: Pick<InsightArticle, "title" | "summary" | "publishedAt" | "slug">,
+  article: Pick<InsightArticle, "title" | "summary" | "publishedAt" | "slug"> & {
+    updatedAt?: string;
+  },
   basePath: "/insights" | "/work"
 ) {
   return {
@@ -145,16 +165,26 @@ export function buildArticleJsonLd(
     headline: article.title,
     description: article.summary,
     datePublished: article.publishedAt,
-    dateModified: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    image: absoluteUrl("/opengraph-image"),
     mainEntityOfPage: absoluteUrl(`${basePath}/${article.slug}/`),
     author: {
       "@type": "Person",
+      "@id": `${siteConfig.siteUrl}/#person`,
       name: siteConfig.ownerName,
+      url: absoluteUrl("/about/"),
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${siteConfig.siteUrl}/#organization`,
       name: siteConfig.brandName,
       url: absoluteUrl("/"),
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/brand-logo.png"),
+        width: 512,
+        height: 512,
+      },
     },
   };
 }
@@ -202,8 +232,74 @@ export function buildContactPageJsonLd() {
       "Start a conversation via WhatsApp or email for fullstack builds, local/e-commerce SEO, or AI workflow automation.",
     mainEntity: {
       "@type": "ProfessionalService",
+      "@id": `${siteConfig.siteUrl}/#organization`,
       name: siteConfig.brandName,
       email: siteConfig.contactEmail,
+    },
+  };
+}
+
+/**
+ * Generates active ProfilePage Schema.org JSON-LD for the freelancer bio route.
+ */
+export function buildAboutPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    dateCreated: "2026-12-17",
+    dateModified: "2026-12-22",
+    url: absoluteUrl("/about/"),
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${siteConfig.siteUrl}/#person`,
+      name: siteConfig.ownerName,
+      alternateName: siteConfig.brandName,
+      jobTitle: siteConfig.roleTitle,
+      url: absoluteUrl("/about/"),
+      image: absoluteUrl("/brand-logo.png"),
+      ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),
+    },
+  };
+}
+
+/**
+ * Generates OfferCatalog structured data for starting service pricing in INR.
+ */
+export function buildPricingCatalogJsonLd(
+  tiers: Array<{
+    title: string;
+    scopeSummary: string;
+    minPriceInr: number;
+  }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `Pricing & Starting Scopes — ${siteConfig.brandName}`,
+    url: absoluteUrl("/pricing/"),
+    mainEntity: {
+      "@type": "OfferCatalog",
+      name: "Starting Service Pricing (INR)",
+      itemListElement: tiers.map((tier, idx) => ({
+        "@type": "Offer",
+        position: idx + 1,
+        priceCurrency: "INR",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: tier.minPriceInr,
+          priceCurrency: "INR",
+        },
+        itemOffered: {
+          "@type": "Service",
+          name: tier.title,
+          description: tier.scopeSummary,
+          provider: {
+            "@type": "ProfessionalService",
+            "@id": `${siteConfig.siteUrl}/#organization`,
+            name: siteConfig.brandName,
+          },
+        },
+      })),
     },
   };
 }

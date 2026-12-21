@@ -67,6 +67,15 @@ export default async function SolutionDetailPage({
             {solution.summary}
           </p>
 
+          <div className="mt-6 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-5 sm:p-6">
+            <p className="font-mono text-[12px] text-[var(--ink-muted)]">
+              Direct answer
+            </p>
+            <p className="mt-2 text-[15px] leading-7 text-[var(--ink-primary)]">
+              {solution.directAnswer}
+            </p>
+          </div>
+
           <section className="mt-10 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 sm:p-8">
             <h2 className="text-[20px] font-medium text-[var(--ink-primary)]">
               Common bottlenecks this solves
@@ -117,13 +126,42 @@ export default async function SolutionDetailPage({
                 {solution.idealStartingPackage}
               </p>
             </div>
-            <Link
-              href="/tools/growth-audit/"
-              className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
-            >
-              <span>Score your current setup</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              {solution.slug === "local-businesses" ? (
+                <Link
+                  href="/web-developer-seo-belagavi/"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-[var(--ink-primary)] hover:text-[var(--accent)]"
+                >
+                  <span>Belagavi local SEO guide</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                </Link>
+              ) : null}
+              <Link
+                href="/tools/growth-audit/"
+                className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
+              >
+                <span>Score your current setup</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+            </div>
+          </section>
+
+          <section className="mt-10">
+            <h2 className="text-[20px] font-medium text-[var(--ink-primary)]">
+              Common questions
+            </h2>
+            <div className="mt-4 divide-y divide-[var(--border-hairline)] rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-card)]">
+              {solution.faq.map((entry) => (
+                <div key={entry.q} className="p-6">
+                  <h3 className="text-[16px] font-medium text-[var(--ink-primary)]">
+                    {entry.q}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-6 text-[var(--ink-secondary)]">
+                    {entry.a}
+                  </p>
+                </div>
+              ))}
+            </div>
           </section>
         </div>
       </article>

@@ -126,6 +126,27 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-2.5 text-[14px] text-[var(--ink-secondary)]">
               <li>
+                <Link href="/about/" className="studio-transition hover:text-[var(--ink-primary)]">
+                  About {siteConfig.ownerName}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/web-developer-seo-belagavi/"
+                  className="studio-transition hover:text-[var(--ink-primary)]"
+                >
+                  Belagavi Local SEO
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/pricing/"
+                  className="studio-transition hover:text-[var(--ink-primary)]"
+                >
+                  Pricing & scope
+                </Link>
+              </li>
+              <li>
                 <Link href="/work/" className="studio-transition hover:text-[var(--ink-primary)]">
                   Case studies
                 </Link>

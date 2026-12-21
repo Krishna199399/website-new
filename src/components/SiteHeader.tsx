@@ -47,7 +47,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 data-active={active}
-                className={`nav-link-line whitespace-nowrap rounded-[8px] px-3 py-1.5 text-[14px] font-medium studio-transition ${
+                className={`nav-link-line whitespace-nowrap rounded-[8px] px-2.5 py-1.5 text-[14px] font-medium studio-transition xl:px-3 ${
                   active
                     ? "text-[var(--ink-primary)]"
                     : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"

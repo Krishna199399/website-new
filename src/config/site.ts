@@ -55,20 +55,24 @@ export const siteConfig: SiteConfig = {
   responseWindow: "Replies within 4 business hours",
   availabilityNote: "Work directly with me — open for 2 freelance projects this month",
   sameAs: [
-    // Add your real profiles before launch:
-    // "https://github.com/your-handle",
-    // "https://www.linkedin.com/in/your-handle",
+    "https://github.com/Krishna199399",
+    // Add LinkedIn, YouTube, X, or Google Business Profile URLs when ready.
   ],
   nav: [
     { label: "Services", href: "/services/" },
     { label: "Solutions", href: "/solutions/" },
     { label: "Work", href: "/work/" },
     { label: "Audit Tool", href: "/tools/growth-audit/" },
+    { label: "Pricing", href: "/pricing/" },
     { label: "Insights", href: "/insights/" },
     { label: "Contact", href: "/contact/" },
   ],
 };
 
+/**
+ * Ensures page routes end with a trailing slash while keeping static
+ * filenames with extensions (e.g. /sitemap.xml, /brand-logo.png) untouched.
+ */
 export function withTrailingSlash(path: string): string {
   const withLeading = path.startsWith("/") ? path : `/${path}`;
   const hashIdx = withLeading.indexOf("#");
@@ -80,8 +84,12 @@ export function withTrailingSlash(path: string): string {
   const pathname = queryIdx >= 0 ? withoutHash.slice(0, queryIdx) : withoutHash;
 
   const cleanPathname = pathname.replace(/\/+$/, "") || "/";
-  const trailed = cleanPathname === "/" ? "/" : `${cleanPathname}/`;
-  return `${trailed}${query}${hash}`;
+  if (cleanPathname === "/") {
+    return `/${query}${hash}`;
+  }
+  const hasFileExtension = /\/[^/]+\.[a-z0-9]+$/i.test(cleanPathname);
+  const normalized = hasFileExtension ? cleanPathname : `${cleanPathname}/`;
+  return `${normalized}${query}${hash}`;
 }
 
 export function isRouteActive(pathname: string, href: string): boolean {
